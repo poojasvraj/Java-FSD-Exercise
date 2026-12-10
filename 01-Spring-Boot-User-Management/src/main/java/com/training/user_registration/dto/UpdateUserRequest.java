@@ -8,11 +8,11 @@ import jakarta.validation.constraints.Size;
 public class UpdateUserRequest {
 
     @NotBlank(message = "First name is required")
-    @Size(max = 50)
+    @Size(max = 50, message = "First name cannot exceed 50 characters")
     private String firstName;
 
     @NotBlank(message = "Last name is required")
-    @Size(max = 50)
+    @Size(max = 50, message = "Last name cannot exceed 50 characters")
     private String lastName;
 
     @NotBlank(message = "Email is required")
