@@ -6,6 +6,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -13,36 +14,29 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<Map<String,Object>> handleNotFound(
-            ResourceNotFoundException ex) {
-        return buildError(HttpStatus.NOT_FOUND, ex.getMessage());
+    public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex) {
+        return buildError(HttpStatus.NOT_FOUND, "Resource not found", ex.getMessage(), null);
     }
 
     @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<Map<String,Object>> handleDuplicate(
-            DuplicateEmailException ex) {
-        return buildError(HttpStatus.CONFLICT, ex.getMessage());
+    public ResponseEntity<ErrorResponse> handleDuplicate(DuplicateEmailException ex) {
+        return buildError(HttpStatus.CONFLICT, "Duplicate resource", ex.getMessage(), null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String,Object>> handleValidation(
-            MethodArgumentNotValidException ex) {
+    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> details = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 details.putIfAbsent(error.getField(), error.getDefaultMessage()));
 
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("status", HttpStatus.BAD_REQUEST.value());
-        body.put("error", "Validation failed");
-        body.put("details", details);
-        return ResponseEntity.badRequest().body(body);
+        return buildError(HttpStatus.BAD_REQUEST, "Validation failed",
+                "One or more fields contain invalid values", details);
     }
 
-    private ResponseEntity<Map<String,Object>> buildError(
-            HttpStatus status, String message) {
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("status", status.value());
-        body.put("error", message);
+    private ResponseEntity<ErrorResponse> buildError(
+            HttpStatus status, String error, String message, Map<String, String> details) {
+        ErrorResponse body = new ErrorResponse(
+                LocalDateTime.now(), status.value(), error, message, details);
         return ResponseEntity.status(status).body(body);
     }
 }
