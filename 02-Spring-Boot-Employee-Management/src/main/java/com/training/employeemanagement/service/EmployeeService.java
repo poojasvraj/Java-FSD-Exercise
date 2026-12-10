@@ -41,8 +41,11 @@ public class EmployeeService {
         return toResponse(employeeRepository.save(employee));
     }
 
-    public List<EmployeeResponse> getAllEmployees() {
-        return employeeRepository.findAll().stream().map(this::toResponse).toList();
+    public List<EmployeeResponse> getAllEmployees(String department) {
+        List<Employee> employees = (department == null || department.isBlank())
+                ? employeeRepository.findAll()
+                : employeeRepository.findByDepartmentIgnoreCase(department.trim());
+        return employees.stream().map(this::toResponse).toList();
     }
 
     public EmployeeResponse getEmployeeById(String id) {

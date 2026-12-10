@@ -28,8 +28,9 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<EmployeeResponse>> getAllEmployees() {
-        return ResponseEntity.ok(employeeService.getAllEmployees());
+    public ResponseEntity<List<EmployeeResponse>> getAllEmployees(
+            @RequestParam(required = false) String department) {
+        return ResponseEntity.ok(employeeService.getAllEmployees(department));
     }
 
     @GetMapping("/{id}")
