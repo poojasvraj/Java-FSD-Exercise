@@ -2,6 +2,7 @@ package com.training.user_registration.exception;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -26,6 +27,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateEmailException.class)
     public ResponseEntity<ErrorResponse> handleDuplicate(DuplicateEmailException ex) {
         return buildError(HttpStatus.CONFLICT, "Duplicate resource", ex.getMessage(), null);
+    }
+
+    // Backstop for the unique email index when two requests race past existsByEmail.
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateKey(DuplicateKeyException ex) {
+        return buildError(HttpStatus.CONFLICT, "Duplicate resource",
+                "An account with this email already exists", null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
