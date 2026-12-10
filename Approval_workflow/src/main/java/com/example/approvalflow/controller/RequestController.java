@@ -3,6 +3,7 @@ package com.example.approvalflow.controller;
 import com.example.approvalflow.common.ApiResponse;
 import com.example.approvalflow.common.PageResponse;
 import com.example.approvalflow.dto.CreateRequestDto;
+import com.example.approvalflow.dto.RequestActionDto;
 import com.example.approvalflow.dto.RequestDecisionDto;
 import com.example.approvalflow.dto.RequestResponseDto;
 import com.example.approvalflow.dto.SubmitRequestDto;
@@ -100,6 +101,14 @@ public class RequestController {
                                                                   @Valid @RequestBody RequestDecisionDto dto) {
         return ResponseEntity.ok(ApiResponse.success("Request rejected",
                 RequestResponseDto.from(requestService.reject(id, dto))));
+    }
+
+    @Operation(summary = "Escalate a PENDING request whose SLA has passed")
+    @PostMapping("/{id}/escalate")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> escalate(@PathVariable String id,
+                                                                    @Valid @RequestBody RequestActionDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request escalated",
+                RequestResponseDto.from(requestService.escalate(id, dto))));
     }
 
     private static List<RequestResponseDto> toDtos(List<ApprovalRequest> requests) {

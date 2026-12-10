@@ -1,6 +1,7 @@
 package com.example.approvalflow.service;
 
 import com.example.approvalflow.dto.CreateRequestDto;
+import com.example.approvalflow.dto.RequestActionDto;
 import com.example.approvalflow.dto.RequestDecisionDto;
 import com.example.approvalflow.dto.SubmitRequestDto;
 import com.example.approvalflow.enums.RequestCategory;
@@ -147,6 +148,26 @@ public class RequestService {
         return requestRepository.save(request);
     }
 
+    /** PENDING -> ESCALATED, only once the SLA due date has passed. */
+    public ApprovalRequest escalate(String id, RequestActionDto dto) {
+        ApprovalRequest request = findRequest(id);
+        User user = userService.findActiveUser(dto.userId());
+        requireInvolved(request, user);
+        requireStatus(request, RequestStatus.PENDING);
+
+        Instant now = Instant.now();
+        SlaInfo sla = request.getSla();
+        if (sla == null || sla.dueAt() == null || now.isBefore(sla.dueAt())) {
+            throw new ConflictException("The SLA for " + request.getRequestNo() + " hasn't been breached yet");
+        }
+        request.setSla(new SlaInfo(sla.dueAt(), true, now));
+        request.setStatus(RequestStatus.ESCALATED);
+        request.setEscalatedAt(now);
+        addHistory(request, "ESCALATED", RequestStatus.PENDING, user,
+                dto.remarks() == null ? "SLA breached" : dto.remarks().trim(), now);
+        return requestRepository.save(request);
+    }
+
     // How long a reviewer gets before the request counts as overdue.
     static Duration slaFor(ApprovalRequest request) {
         return switch (request.getPriority()) {
@@ -197,6 +218,16 @@ public class RequestService {
         return requestRepository.findById(id)
                 .filter(r -> !r.isDeleted())
                 .orElseThrow(() -> new ResourceNotFoundException("Request not found with id: " + id));
+    }
+
+    // The creator, the assigned reviewer, or any admin.
+    private static void requireInvolved(ApprovalRequest request, User user) {
+        boolean isCreator = user.getId().equals(request.getCreatedBy().userId());
+        boolean isReviewer = request.getAssignedReviewer() != null
+                && user.getId().equals(request.getAssignedReviewer().userId());
+        if (!isCreator && !isReviewer && user.getRole() != Role.ADMIN) {
+            throw new ForbiddenActionException("You are not part of request " + request.getRequestNo());
+        }
     }
 
     private static void requireStatus(ApprovalRequest request, RequestStatus... allowed) {
