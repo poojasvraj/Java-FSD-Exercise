@@ -45,6 +45,13 @@ public class UserService {
         return toDto(userRepository.save(user));
     }
 
+    public UserResponseDto setActive(String id, boolean active) {
+        User user = findUser(id);
+        user.setActive(active);
+        user.setUpdatedAt(Instant.now());
+        return toDto(userRepository.save(user));
+    }
+
     public User findUser(String id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));

@@ -2,6 +2,7 @@ package com.example.approvalflow.controller;
 
 import com.example.approvalflow.common.ApiResponse;
 import com.example.approvalflow.dto.CreateUserDto;
+import com.example.approvalflow.dto.UpdateActiveDto;
 import com.example.approvalflow.dto.UserResponseDto;
 import com.example.approvalflow.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -39,5 +40,13 @@ public class UserController {
     public ResponseEntity<ApiResponse<UserResponseDto>> create(@Valid @RequestBody CreateUserDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("User created", userService.create(dto)));
+    }
+
+    @Operation(summary = "Activate or deactivate a user")
+    @PatchMapping("/{id}/active")
+    public ResponseEntity<ApiResponse<UserResponseDto>> setActive(@PathVariable String id,
+                                                                 @Valid @RequestBody UpdateActiveDto dto) {
+        UserResponseDto user = userService.setActive(id, dto.active());
+        return ResponseEntity.ok(ApiResponse.success(dto.active() ? "User activated" : "User deactivated", user));
     }
 }
