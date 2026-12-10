@@ -13,6 +13,7 @@ jobs:
         project:
           - User_management
           - Employee_management
+          - Approval_workflow
     services:
       mongo:
         image: mongo:7

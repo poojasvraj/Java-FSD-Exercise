@@ -1,11 +1,12 @@
 # Java FSD Exercise
 
-Two Spring Boot 3.5 (Java 21) REST APIs backed by MongoDB.
+Three Spring Boot 3.5 (Java 21) REST APIs backed by MongoDB.
 
 | App | Folder | Port | Base path |
 |-----|--------|------|-----------|
 | User Management | `User_management` | 8081 | `/api/users` |
 | Employee Management | `Employee_management` | 8080 | `/api/employees` |
+| Approval Workflow | `Approval_workflow` | 8082 | `/api/users`, `/api/requests` |
 
 ## Run
 
@@ -13,6 +14,7 @@ Two Spring Boot 3.5 (Java 21) REST APIs backed by MongoDB.
 docker compose up -d          # starts MongoDB on localhost:27017
 cd User_management && ./mvnw spring-boot:run
 cd Employee_management && ./mvnw spring-boot:run
+cd Approval_workflow && ./mvnw spring-boot:run
 ```
 
 Set `MONGODB_URI` to use a different MongoDB. Swagger UI is at `http://localhost:<port>/swagger-ui/index.html`.
@@ -49,9 +51,57 @@ curl -X POST localhost:8080/api/employees -H 'Content-Type: application/json' \
   -d '{"firstName":"Ravi","lastName":"Kumar","email":"ravi@x.com","department":"Engineering","designation":"Developer","salary":50000,"mobileNumber":"9876543210"}'
 ```
 
-## Errors
+## Approval Workflow API (`:8082`)
 
-Both APIs return errors as `{ timestamp, status, error, message, validationErrors }`:
+Users raise requests and reviewers approve or reject them. It uses exactly two collections in `approval_flow_db`:
+`users` and `requests`. SLA, decision and history are embedded inside each request document.
+
+```
+DRAFT --submit--> PENDING --approve/reject--> APPROVED / REJECTED --close--> CLOSED --archive
+                     |                              ^
+                     +--escalate (SLA passed)--> ESCALATED
+```
+
+Load the sample data (7 users, 13 requests) once MongoDB is running:
+
+```bash
+mongoimport --uri="mongodb://localhost:27017/approval_flow_db" --collection=users --jsonArray --file=Approval_workflow/data/users.json
+mongoimport --uri="mongodb://localhost:27017/approval_flow_db" --collection=requests --jsonArray --file=Approval_workflow/data/requests.json
+```
+
+| Method | Path | What it does |
+|--------|------|--------------|
+| GET | `/api/users` | List users (never returns `passwordHash`) |
+| GET | `/api/users/{id}` | Get one user |
+| POST | `/api/users` | Create a user `{name, email, password, role}` |
+| PATCH | `/api/users/{id}/active` | `{"active": false}` to deactivate |
+| POST | `/api/requests` | Create a DRAFT `{title, description, category, priority, createdByUserId}` |
+| GET | `/api/requests?status=&category=&priority=&includeArchived=&page=&size=` | Paged list, soft-deleted always hidden |
+| GET | `/api/requests/{id}` | Details with history |
+| GET | `/api/requests/by-user/{userId}` | Requests a user raised |
+| GET | `/api/requests/by-reviewer/{reviewerId}?status=PENDING` | A reviewer's queue |
+| POST | `/api/requests/{id}/submit` | `{userId, reviewerUserId}` - creator only, reviewer must be REVIEWER/ADMIN |
+| POST | `/api/requests/{id}/approve` | `{reviewerUserId, reason?}` - assigned reviewer or any ADMIN |
+| POST | `/api/requests/{id}/reject` | `{reviewerUserId, reason}` - reason required |
+| POST | `/api/requests/{id}/escalate` | `{userId, remarks?}` - only after the SLA due date |
+| POST | `/api/requests/{id}/close` | `{userId}` - APPROVED/REJECTED to CLOSED, creator or ADMIN |
+| POST | `/api/requests/{id}/archive` | `{userId}` - CLOSED requests only |
+| DELETE | `/api/requests/{id}?userId=` | Soft delete - creators can delete their drafts, ADMIN anything |
+
+SLA by priority: CRITICAL 4h, HIGH 1 day, MEDIUM 2 days, LOW 5 days.
+Request numbers look like `REQ-2026-000014`. A unique index plus a retry stops two requests from getting the same number.
+
+```bash
+curl -X POST localhost:8082/api/requests -H 'Content-Type: application/json' \
+  -d '{"title":"New monitor for design team","description":"A 27-inch monitor for the design workstation.","category":"IT","priority":"MEDIUM","createdByUserId":"6744b0a1f1a2b3c4d5e6f004"}'
+```
+
+Errors come back as `{ success:false, message, status, path, timestamp, fieldErrors }`: 400 bad input or inactive user,
+403 not allowed (wrong reviewer, not the creator), 404 unknown id, 409 wrong state or duplicate.
+
+## Errors (User and Employee apps)
+
+Both of these APIs return errors as `{ timestamp, status, error, message, validationErrors }`:
 
 | Status | When |
 |--------|------|
@@ -66,4 +116,4 @@ Both APIs return errors as `{ timestamp, status, error, message, validationError
 cd User_management && ./mvnw test
 ```
 
-Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI runs both projects on every push.
+Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI runs all three projects on every push.
