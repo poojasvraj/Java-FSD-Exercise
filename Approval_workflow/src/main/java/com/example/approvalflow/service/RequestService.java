@@ -107,7 +107,9 @@ public class RequestService {
         request.setSla(new SlaInfo(now.plus(slaFor(request)), false, null));
         addHistory(request, "SUBMITTED", RequestStatus.DRAFT, submitter,
                 "Assigned to " + reviewer.getName(), now);
-        return requestRepository.save(request);
+        ApprovalRequest saved = requestRepository.save(request);
+        userService.adjustActiveRequestCount(saved.getCreatedBy().userId(), 1);
+        return saved;
     }
 
     public ApprovalRequest approve(String id, RequestDecisionDto dto) {
@@ -145,7 +147,9 @@ public class RequestService {
         request.setStatus(outcome);
         request.setDecision(new Decision(outcome.name(), actor(reviewer), reason, now));
         addHistory(request, outcome.name(), from, reviewer, reason, now);
-        return requestRepository.save(request);
+        ApprovalRequest saved = requestRepository.save(request);
+        userService.adjustActiveRequestCount(saved.getCreatedBy().userId(), -1);
+        return saved;
     }
 
     /** PENDING -> ESCALATED, only once the SLA due date has passed. */
@@ -219,6 +223,13 @@ public class RequestService {
         request.setDeletedAt(now);
         addHistory(request, "DELETED", request.getStatus(), user, remarks(dto), now);
         requestRepository.save(request);
+        if (isActive(request.getStatus())) {
+            userService.adjustActiveRequestCount(request.getCreatedBy().userId(), -1);
+        }
+    }
+
+    private static boolean isActive(RequestStatus status) {
+        return status == RequestStatus.PENDING || status == RequestStatus.ESCALATED;
     }
 
     // How long a reviewer gets before the request counts as overdue.

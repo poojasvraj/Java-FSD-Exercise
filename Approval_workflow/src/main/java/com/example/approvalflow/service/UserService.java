@@ -7,6 +7,10 @@ import com.example.approvalflow.exception.ConflictException;
 import com.example.approvalflow.exception.ResourceNotFoundException;
 import com.example.approvalflow.model.User;
 import com.example.approvalflow.repository.UserRepository;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,10 +23,12 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final MongoTemplate mongoTemplate;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, MongoTemplate mongoTemplate) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.mongoTemplate = mongoTemplate;
     }
 
     public List<UserResponseDto> getAll() {
@@ -50,6 +56,22 @@ public class UserService {
         user.setActive(active);
         user.setUpdatedAt(Instant.now());
         return toDto(userRepository.save(user));
+    }
+
+    /**
+     * Atomic +1/-1 on users.activeRequestCount (requests that are PENDING or ESCALATED).
+     * Bumping version too means a stale User save elsewhere fails instead of overwriting the count.
+     * No transaction here (that needs a replica set), so a crash between the request save and this
+     * call can leave the counter off by one - it's a display number, not something we decide on.
+     */
+    public void adjustActiveRequestCount(String userId, int delta) {
+        Criteria criteria = Criteria.where("_id").is(userId);
+        if (delta < 0) {
+            criteria = criteria.and("activeRequestCount").gte(-delta); // never go below zero
+        }
+        Update update = new Update().inc("activeRequestCount", delta).inc("version", 1)
+                .set("updatedAt", Instant.now());
+        mongoTemplate.updateFirst(new Query(criteria), update, User.class);
     }
 
     public User findUser(String id) {
