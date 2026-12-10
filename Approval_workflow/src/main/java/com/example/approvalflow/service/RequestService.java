@@ -1,13 +1,19 @@
 package com.example.approvalflow.service;
 
 import com.example.approvalflow.dto.CreateRequestDto;
+import com.example.approvalflow.dto.SubmitRequestDto;
 import com.example.approvalflow.enums.RequestCategory;
 import com.example.approvalflow.enums.RequestPriority;
 import com.example.approvalflow.enums.RequestStatus;
+import com.example.approvalflow.enums.Role;
+import com.example.approvalflow.exception.BadRequestException;
+import com.example.approvalflow.exception.ConflictException;
+import com.example.approvalflow.exception.ForbiddenActionException;
 import com.example.approvalflow.exception.ResourceNotFoundException;
 import com.example.approvalflow.model.ApprovalRequest;
 import com.example.approvalflow.model.ApprovalRequest.DecisionActor;
 import com.example.approvalflow.model.ApprovalRequest.HistoryEntry;
+import com.example.approvalflow.model.ApprovalRequest.SlaInfo;
 import com.example.approvalflow.model.ApprovalRequest.UserSnapshot;
 import com.example.approvalflow.model.User;
 import com.example.approvalflow.repository.RequestRepository;
@@ -20,7 +26,9 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -72,6 +80,43 @@ public class RequestService {
         }
     }
 
+    /** DRAFT -> PENDING. Only the creator can submit, and the reviewer has to be someone else. */
+    public ApprovalRequest submit(String id, SubmitRequestDto dto) {
+        ApprovalRequest request = findRequest(id);
+        requireStatus(request, RequestStatus.DRAFT);
+
+        User submitter = userService.findActiveUser(dto.userId());
+        if (!submitter.getId().equals(request.getCreatedBy().userId())) {
+            throw new ForbiddenActionException("Only the person who created the request can submit it");
+        }
+        User reviewer = userService.findActiveUser(dto.reviewerUserId());
+        if (reviewer.getRole() == Role.USER) {
+            throw new BadRequestException(reviewer.getName() + " is not a reviewer");
+        }
+        if (reviewer.getId().equals(submitter.getId())) {
+            throw new BadRequestException("You can't review your own request");
+        }
+
+        Instant now = Instant.now();
+        request.setStatus(RequestStatus.PENDING);
+        request.setSubmittedAt(now);
+        request.setAssignedReviewer(new UserSnapshot(reviewer.getId(), reviewer.getName()));
+        request.setSla(new SlaInfo(now.plus(slaFor(request)), false, null));
+        addHistory(request, "SUBMITTED", RequestStatus.DRAFT, submitter,
+                "Assigned to " + reviewer.getName(), now);
+        return requestRepository.save(request);
+    }
+
+    // How long a reviewer gets before the request counts as overdue.
+    static Duration slaFor(ApprovalRequest request) {
+        return switch (request.getPriority()) {
+            case CRITICAL -> Duration.ofHours(4);
+            case HIGH -> Duration.ofDays(1);
+            case MEDIUM -> Duration.ofDays(2);
+            case LOW -> Duration.ofDays(5);
+        };
+    }
+
     /** Normal listing: never shows soft-deleted requests, hides archived ones unless asked. */
     public Page<ApprovalRequest> search(RequestStatus status, RequestCategory category, RequestPriority priority,
                                         boolean includeArchived, Pageable pageable) {
@@ -112,6 +157,19 @@ public class RequestService {
         return requestRepository.findById(id)
                 .filter(r -> !r.isDeleted())
                 .orElseThrow(() -> new ResourceNotFoundException("Request not found with id: " + id));
+    }
+
+    private static void requireStatus(ApprovalRequest request, RequestStatus... allowed) {
+        if (!Arrays.asList(allowed).contains(request.getStatus())) {
+            throw new ConflictException("Request " + request.getRequestNo() + " is " + request.getStatus()
+                    + ", this action needs " + Arrays.toString(allowed));
+        }
+    }
+
+    private static void addHistory(ApprovalRequest request, String action, RequestStatus from,
+                                   User by, String remarks, Instant at) {
+        request.getHistory().add(new HistoryEntry(action, from, request.getStatus(), actor(by), remarks, at));
+        request.setUpdatedAt(at);
     }
 
     static DecisionActor actor(User user) {

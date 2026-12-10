@@ -4,6 +4,7 @@ import com.example.approvalflow.common.ApiResponse;
 import com.example.approvalflow.common.PageResponse;
 import com.example.approvalflow.dto.CreateRequestDto;
 import com.example.approvalflow.dto.RequestResponseDto;
+import com.example.approvalflow.dto.SubmitRequestDto;
 import com.example.approvalflow.enums.RequestCategory;
 import com.example.approvalflow.enums.RequestPriority;
 import com.example.approvalflow.enums.RequestStatus;
@@ -74,6 +75,14 @@ public class RequestController {
     public ResponseEntity<ApiResponse<RequestResponseDto>> getById(@PathVariable String id) {
         return ResponseEntity.ok(ApiResponse.success("Request fetched",
                 RequestResponseDto.from(requestService.getById(id))));
+    }
+
+    @Operation(summary = "Submit a DRAFT for review (DRAFT -> PENDING)")
+    @PostMapping("/{id}/submit")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> submit(@PathVariable String id,
+                                                                  @Valid @RequestBody SubmitRequestDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request submitted",
+                RequestResponseDto.from(requestService.submit(id, dto))));
     }
 
     private static List<RequestResponseDto> toDtos(List<ApprovalRequest> requests) {
