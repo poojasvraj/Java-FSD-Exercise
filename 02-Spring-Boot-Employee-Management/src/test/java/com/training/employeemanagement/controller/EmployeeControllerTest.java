@@ -64,6 +64,18 @@ class EmployeeControllerTest {
     }
 
     @Test
+    void wrongContentTypeReturns415NotServerError() throws Exception {
+        mvc.perform(post("/api/employees").contentType(MediaType.TEXT_PLAIN).content("hi"))
+                .andExpect(status().isUnsupportedMediaType());
+    }
+
+    @Test
+    void unsupportedMethodReturns405() throws Exception {
+        mvc.perform(patch("/api/employees/e1"))
+                .andExpect(status().isMethodNotAllowed());
+    }
+
+    @Test
     void addReturns409ForDuplicateEmail() throws Exception {
         when(employeeService.addEmployee(any())).thenThrow(new DuplicateEmailException("exists"));
 

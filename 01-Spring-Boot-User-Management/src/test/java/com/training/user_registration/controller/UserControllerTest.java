@@ -63,6 +63,18 @@ class UserControllerTest {
     }
 
     @Test
+    void wrongContentTypeReturns415NotServerError() throws Exception {
+        mvc.perform(post("/api/users/register").contentType(MediaType.TEXT_PLAIN).content("hi"))
+                .andExpect(status().isUnsupportedMediaType());
+    }
+
+    @Test
+    void unsupportedMethodReturns405() throws Exception {
+        mvc.perform(patch("/api/users/u1"))
+                .andExpect(status().isMethodNotAllowed());
+    }
+
+    @Test
     void registerReturns409ForDuplicateEmail() throws Exception {
         when(userService.register(any())).thenThrow(new DuplicateEmailException("exists"));
 
