@@ -1,0 +1,1149 @@
+[
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f701"
+    },
+    "requestNo": "REQ-2026-000001",
+    "title": "VPN access for remote work",
+    "description": "Need VPN access to reach internal dashboards from home.",
+    "category": "IT",
+    "priority": "LOW",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f004",
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f002",
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-02T09:15:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-07T09:15:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f002",
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Approved, VPN profile shared",
+      "at": {
+        "$date": "2026-11-03T11:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-11-04T10:00:00Z"
+    },
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-02T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Ravi Kumar",
+        "at": {
+          "$date": "2026-11-02T09:15:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f002",
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Approved, VPN profile shared",
+        "at": {
+          "$date": "2026-11-03T11:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "APPROVED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-04T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-02T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-04T10:00:00Z"
+    },
+    "version": 3
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f702"
+    },
+    "requestNo": "REQ-2026-000002",
+    "title": "Conference travel budget",
+    "description": "Travel and stay for the Bengaluru data engineering conference.",
+    "category": "FINANCE",
+    "priority": "HIGH",
+    "status": "APPROVED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f005",
+      "name": "Karan Mehta"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f003",
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-10T10:30:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-11T10:30:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f003",
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": "Within the team's travel budget",
+      "at": {
+        "$date": "2026-11-11T09:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-10T10:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Meena Iyer",
+        "at": {
+          "$date": "2026-11-10T10:30:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f003",
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": "Within the team's travel budget",
+        "at": {
+          "$date": "2026-11-11T09:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-10T10:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T09:00:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f703"
+    },
+    "requestNo": "REQ-2026-000003",
+    "title": "New laptop for data team",
+    "description": "Current laptop cannot run the analytics workloads; requesting a 32 GB machine.",
+    "category": "IT",
+    "priority": "MEDIUM",
+    "status": "PENDING",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f004",
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f002",
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-28T10:00:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-30T10:00:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-28T09:30:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Ravi Kumar",
+        "at": {
+          "$date": "2026-11-28T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-28T09:30:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T10:00:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f704"
+    },
+    "requestNo": "REQ-2026-000004",
+    "title": "Ergonomic chair",
+    "description": "Requesting an ergonomic chair for long working hours.",
+    "category": "PROCUREMENT",
+    "priority": "LOW",
+    "status": "REJECTED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f006",
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f002",
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-12T12:10:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-17T12:10:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f002",
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Already covered under the facilities budget",
+      "at": {
+        "$date": "2026-11-13T15:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-12T12:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Ravi Kumar",
+        "at": {
+          "$date": "2026-11-12T12:10:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f002",
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Already covered under the facilities budget",
+        "at": {
+          "$date": "2026-11-13T15:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-12T12:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T15:00:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f705"
+    },
+    "requestNo": "REQ-2026-000005",
+    "title": "Production database read access",
+    "description": "Read-only access to the production replica to debug a reporting issue.",
+    "category": "IT",
+    "priority": "CRITICAL",
+    "status": "ESCALATED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f005",
+      "name": "Karan Mehta"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f002",
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-25T10:00:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-25T14:00:00Z"
+      },
+      "breached": true,
+      "breachedAt": {
+        "$date": "2026-11-25T14:05:00Z"
+      }
+    },
+    "escalatedAt": {
+      "$date": "2026-11-25T14:05:00Z"
+    },
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-25T09:30:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Ravi Kumar",
+        "at": {
+          "$date": "2026-11-25T10:00:00Z"
+        }
+      },
+      {
+        "action": "ESCALATED",
+        "fromStatus": "PENDING",
+        "toStatus": "ESCALATED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": "SLA breached",
+        "at": {
+          "$date": "2026-11-25T14:05:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-25T09:30:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-25T14:05:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f706"
+    },
+    "requestNo": "REQ-2026-000006",
+    "title": "Team offsite venue booking",
+    "description": "Book a venue for the quarterly team offsite in January.",
+    "category": "GENERAL",
+    "priority": "MEDIUM",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f006",
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-29T11:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-29T11:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T11:00:00Z"
+    },
+    "version": 0
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f707"
+    },
+    "requestNo": "REQ-2026-000007",
+    "title": "Duplicate software licence request",
+    "description": "Raised twice by mistake - see REQ-2026-000003.",
+    "category": "IT",
+    "priority": "LOW",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f004",
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": true,
+    "deletedAt": {
+      "$date": "2026-11-28T09:45:00Z"
+    },
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-28T09:40:00Z"
+        }
+      },
+      {
+        "action": "DELETED",
+        "fromStatus": "DRAFT",
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": "Created by mistake",
+        "at": {
+          "$date": "2026-11-28T09:45:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-28T09:40:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T09:45:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f708"
+    },
+    "requestNo": "REQ-2026-000008",
+    "title": "Medical leave extension",
+    "description": "Extension of medical leave by two weeks.",
+    "category": "HR",
+    "priority": "HIGH",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f007",
+      "name": "Suresh Babu"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f003",
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-10-05T09:05:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-10-06T09:05:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f003",
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": "Approved as per HR policy",
+      "at": {
+        "$date": "2026-10-05T15:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-10-06T10:00:00Z"
+    },
+    "archived": true,
+    "archivedAt": {
+      "$date": "2026-10-31T10:00:00Z"
+    },
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f007",
+          "name": "Suresh Babu",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-05T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f007",
+          "name": "Suresh Babu",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Meena Iyer",
+        "at": {
+          "$date": "2026-10-05T09:05:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f003",
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": "Approved as per HR policy",
+        "at": {
+          "$date": "2026-10-05T15:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "APPROVED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f001",
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-06T10:00:00Z"
+        }
+      },
+      {
+        "action": "ARCHIVED",
+        "fromStatus": "CLOSED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f001",
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-10-31T10:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-10-05T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-31T10:00:00Z"
+    },
+    "version": 4
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f709"
+    },
+    "requestNo": "REQ-2026-000009",
+    "title": "Training course reimbursement",
+    "description": "Reimbursement for the cloud certification course fee.",
+    "category": "FINANCE",
+    "priority": "MEDIUM",
+    "status": "PENDING",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f006",
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f003",
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-27T13:20:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-29T13:20:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-27T13:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Meena Iyer",
+        "at": {
+          "$date": "2026-11-27T13:20:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-27T13:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-27T13:20:00Z"
+    },
+    "version": 1
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f70a"
+    },
+    "requestNo": "REQ-2026-000010",
+    "title": "Second monitor",
+    "description": "A second monitor for the support desk.",
+    "category": "IT",
+    "priority": "LOW",
+    "status": "REJECTED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f005",
+      "name": "Karan Mehta"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f003",
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-15T10:05:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-20T10:05:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f003",
+        "name": "Meena Iyer",
+        "role": "REVIEWER"
+      },
+      "reason": "Please raise this through the shared equipment pool",
+      "at": {
+        "$date": "2026-11-16T12:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-15T10:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Meena Iyer",
+        "at": {
+          "$date": "2026-11-15T10:05:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f003",
+          "name": "Meena Iyer",
+          "role": "REVIEWER"
+        },
+        "remarks": "Please raise this through the shared equipment pool",
+        "at": {
+          "$date": "2026-11-16T12:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-15T10:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T12:00:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f70b"
+    },
+    "requestNo": "REQ-2026-000011",
+    "title": "Work from home allowance",
+    "description": "Monthly internet allowance for remote work days.",
+    "category": "HR",
+    "priority": "MEDIUM",
+    "status": "APPROVED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f004",
+      "name": "Asha Nair"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f003",
+      "name": "Meena Iyer"
+    },
+    "submittedAt": {
+      "$date": "2026-11-18T09:30:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-20T09:30:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "APPROVED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f001",
+        "name": "Priya Sharma",
+        "role": "ADMIN"
+      },
+      "reason": "Approved by admin while Meena was on leave",
+      "at": {
+        "$date": "2026-11-19T17:00:00Z"
+      }
+    },
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-18T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f004",
+          "name": "Asha Nair",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Meena Iyer",
+        "at": {
+          "$date": "2026-11-18T09:30:00Z"
+        }
+      },
+      {
+        "action": "APPROVED",
+        "fromStatus": "PENDING",
+        "toStatus": "APPROVED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f001",
+          "name": "Priya Sharma",
+          "role": "ADMIN"
+        },
+        "remarks": "Approved by admin while Meena was on leave",
+        "at": {
+          "$date": "2026-11-19T17:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-18T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T17:00:00Z"
+    },
+    "version": 2
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f70c"
+    },
+    "requestNo": "REQ-2026-000012",
+    "title": "Stationery restock",
+    "description": "Notebooks, markers and sticky notes for the design room.",
+    "category": "PROCUREMENT",
+    "priority": "LOW",
+    "status": "CLOSED",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f006",
+      "name": "Divya Menon"
+    },
+    "assignedReviewer": {
+      "userId": "6744b0a1f1a2b3c4d5e6f002",
+      "name": "Ravi Kumar"
+    },
+    "submittedAt": {
+      "$date": "2026-11-05T09:10:00Z"
+    },
+    "sla": {
+      "dueAt": {
+        "$date": "2026-11-10T09:10:00Z"
+      },
+      "breached": false,
+      "breachedAt": null
+    },
+    "escalatedAt": null,
+    "decision": {
+      "outcome": "REJECTED",
+      "by": {
+        "userId": "6744b0a1f1a2b3c4d5e6f002",
+        "name": "Ravi Kumar",
+        "role": "REVIEWER"
+      },
+      "reason": "Admin team restocks monthly",
+      "at": {
+        "$date": "2026-11-06T10:00:00Z"
+      }
+    },
+    "closedAt": {
+      "$date": "2026-11-06T12:00:00Z"
+    },
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-05T09:00:00Z"
+        }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": "Assigned to Ravi Kumar",
+        "at": {
+          "$date": "2026-11-05T09:10:00Z"
+        }
+      },
+      {
+        "action": "REJECTED",
+        "fromStatus": "PENDING",
+        "toStatus": "REJECTED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f002",
+          "name": "Ravi Kumar",
+          "role": "REVIEWER"
+        },
+        "remarks": "Admin team restocks monthly",
+        "at": {
+          "$date": "2026-11-06T10:00:00Z"
+        }
+      },
+      {
+        "action": "CLOSED",
+        "fromStatus": "REJECTED",
+        "toStatus": "CLOSED",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f006",
+          "name": "Divya Menon",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-06T12:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-05T09:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-06T12:00:00Z"
+    },
+    "version": 3
+  },
+  {
+    "_id": {
+      "$oid": "6744c0a1f1a2b3c4d5e6f70d"
+    },
+    "requestNo": "REQ-2026-000013",
+    "title": "Cloud budget increase",
+    "description": "Raise the monthly cloud budget for the analytics project.",
+    "category": "FINANCE",
+    "priority": "HIGH",
+    "status": "DRAFT",
+    "createdBy": {
+      "userId": "6744b0a1f1a2b3c4d5e6f005",
+      "name": "Karan Mehta"
+    },
+    "assignedReviewer": null,
+    "submittedAt": null,
+    "sla": null,
+    "escalatedAt": null,
+    "decision": null,
+    "closedAt": null,
+    "archived": false,
+    "archivedAt": null,
+    "deleted": false,
+    "deletedAt": null,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": {
+          "userId": "6744b0a1f1a2b3c4d5e6f005",
+          "name": "Karan Mehta",
+          "role": "USER"
+        },
+        "remarks": null,
+        "at": {
+          "$date": "2026-11-29T15:00:00Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-11-29T15:00:00Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T15:00:00Z"
+    },
+    "version": 0
+  }
+]
