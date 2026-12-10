@@ -111,6 +111,31 @@ public class RequestController {
                 RequestResponseDto.from(requestService.escalate(id, dto))));
     }
 
+    @Operation(summary = "Close an APPROVED or REJECTED request")
+    @PostMapping("/{id}/close")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> close(@PathVariable String id,
+                                                                 @Valid @RequestBody RequestActionDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request closed",
+                RequestResponseDto.from(requestService.close(id, dto))));
+    }
+
+    @Operation(summary = "Archive a CLOSED request")
+    @PostMapping("/{id}/archive")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> archive(@PathVariable String id,
+                                                                   @Valid @RequestBody RequestActionDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request archived",
+                RequestResponseDto.from(requestService.archive(id, dto))));
+    }
+
+    @Operation(summary = "Soft delete a request (it stays in the database, flagged as deleted)")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id,
+                                                    @RequestParam String userId,
+                                                    @RequestParam(required = false) String remarks) {
+        requestService.delete(id, new RequestActionDto(userId, remarks));
+        return ResponseEntity.ok(ApiResponse.success("Request deleted", null));
+    }
+
     private static List<RequestResponseDto> toDtos(List<ApprovalRequest> requests) {
         return requests.stream().map(RequestResponseDto::from).toList();
     }

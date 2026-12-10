@@ -168,6 +168,59 @@ public class RequestService {
         return requestRepository.save(request);
     }
 
+    /** APPROVED/REJECTED -> CLOSED, by the creator or an admin. */
+    public ApprovalRequest close(String id, RequestActionDto dto) {
+        ApprovalRequest request = findRequest(id);
+        User user = userService.findActiveUser(dto.userId());
+        requireCreatorOrAdmin(request, user);
+        requireStatus(request, RequestStatus.APPROVED, RequestStatus.REJECTED);
+
+        Instant now = Instant.now();
+        RequestStatus from = request.getStatus();
+        request.setStatus(RequestStatus.CLOSED);
+        request.setClosedAt(now);
+        addHistory(request, "CLOSED", from, user, remarks(dto), now);
+        return requestRepository.save(request);
+    }
+
+    /** Hides a CLOSED request from the default list without losing it. */
+    public ApprovalRequest archive(String id, RequestActionDto dto) {
+        ApprovalRequest request = findRequest(id);
+        User user = userService.findActiveUser(dto.userId());
+        requireCreatorOrAdmin(request, user);
+        requireStatus(request, RequestStatus.CLOSED);
+        if (request.isArchived()) {
+            throw new ConflictException("Request " + request.getRequestNo() + " is already archived");
+        }
+
+        Instant now = Instant.now();
+        request.setArchived(true);
+        request.setArchivedAt(now);
+        addHistory(request, "ARCHIVED", RequestStatus.CLOSED, user, remarks(dto), now);
+        return requestRepository.save(request);
+    }
+
+    /**
+     * Soft delete - the document stays in MongoDB with deleted=true.
+     * Creators can only bin their own drafts; admins can remove anything.
+     */
+    public void delete(String id, RequestActionDto dto) {
+        ApprovalRequest request = findRequest(id);
+        User user = userService.findActiveUser(dto.userId());
+        if (user.getRole() != Role.ADMIN) {
+            requireCreatorOrAdmin(request, user);
+            if (request.getStatus() != RequestStatus.DRAFT) {
+                throw new ConflictException("Only DRAFT requests can be deleted by their creator");
+            }
+        }
+
+        Instant now = Instant.now();
+        request.setDeleted(true);
+        request.setDeletedAt(now);
+        addHistory(request, "DELETED", request.getStatus(), user, remarks(dto), now);
+        requestRepository.save(request);
+    }
+
     // How long a reviewer gets before the request counts as overdue.
     static Duration slaFor(ApprovalRequest request) {
         return switch (request.getPriority()) {
@@ -218,6 +271,16 @@ public class RequestService {
         return requestRepository.findById(id)
                 .filter(r -> !r.isDeleted())
                 .orElseThrow(() -> new ResourceNotFoundException("Request not found with id: " + id));
+    }
+
+    private static void requireCreatorOrAdmin(ApprovalRequest request, User user) {
+        if (user.getRole() != Role.ADMIN && !user.getId().equals(request.getCreatedBy().userId())) {
+            throw new ForbiddenActionException("Only the creator or an admin can do this");
+        }
+    }
+
+    private static String remarks(RequestActionDto dto) {
+        return dto.remarks() == null || dto.remarks().isBlank() ? null : dto.remarks().trim();
     }
 
     // The creator, the assigned reviewer, or any admin.
