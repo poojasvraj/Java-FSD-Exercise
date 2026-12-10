@@ -18,4 +18,7 @@ public interface RequestRepository extends MongoRepository<ApprovalRequest, Stri
             String reviewerId, RequestStatus status);
 
     boolean existsByRequestNo(String requestNo);
+
+    // requestNo is zero padded, so the string sort is also the numeric sort
+    Optional<ApprovalRequest> findTopByRequestNoStartingWithOrderByRequestNoDesc(String prefix);
 }
