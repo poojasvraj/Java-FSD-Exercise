@@ -3,6 +3,7 @@ package com.example.approvalflow.controller;
 import com.example.approvalflow.common.ApiResponse;
 import com.example.approvalflow.common.PageResponse;
 import com.example.approvalflow.dto.CreateRequestDto;
+import com.example.approvalflow.dto.RequestDecisionDto;
 import com.example.approvalflow.dto.RequestResponseDto;
 import com.example.approvalflow.dto.SubmitRequestDto;
 import com.example.approvalflow.enums.RequestCategory;
@@ -83,6 +84,22 @@ public class RequestController {
                                                                   @Valid @RequestBody SubmitRequestDto dto) {
         return ResponseEntity.ok(ApiResponse.success("Request submitted",
                 RequestResponseDto.from(requestService.submit(id, dto))));
+    }
+
+    @Operation(summary = "Approve a PENDING or ESCALATED request")
+    @PostMapping("/{id}/approve")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> approve(@PathVariable String id,
+                                                                   @Valid @RequestBody RequestDecisionDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request approved",
+                RequestResponseDto.from(requestService.approve(id, dto))));
+    }
+
+    @Operation(summary = "Reject a PENDING or ESCALATED request (reason required)")
+    @PostMapping("/{id}/reject")
+    public ResponseEntity<ApiResponse<RequestResponseDto>> reject(@PathVariable String id,
+                                                                  @Valid @RequestBody RequestDecisionDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Request rejected",
+                RequestResponseDto.from(requestService.reject(id, dto))));
     }
 
     private static List<RequestResponseDto> toDtos(List<ApprovalRequest> requests) {

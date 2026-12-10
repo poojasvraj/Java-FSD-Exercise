@@ -1,6 +1,7 @@
 package com.example.approvalflow.service;
 
 import com.example.approvalflow.dto.CreateRequestDto;
+import com.example.approvalflow.dto.RequestDecisionDto;
 import com.example.approvalflow.dto.SubmitRequestDto;
 import com.example.approvalflow.enums.RequestCategory;
 import com.example.approvalflow.enums.RequestPriority;
@@ -11,6 +12,7 @@ import com.example.approvalflow.exception.ConflictException;
 import com.example.approvalflow.exception.ForbiddenActionException;
 import com.example.approvalflow.exception.ResourceNotFoundException;
 import com.example.approvalflow.model.ApprovalRequest;
+import com.example.approvalflow.model.ApprovalRequest.Decision;
 import com.example.approvalflow.model.ApprovalRequest.DecisionActor;
 import com.example.approvalflow.model.ApprovalRequest.HistoryEntry;
 import com.example.approvalflow.model.ApprovalRequest.SlaInfo;
@@ -104,6 +106,44 @@ public class RequestService {
         request.setSla(new SlaInfo(now.plus(slaFor(request)), false, null));
         addHistory(request, "SUBMITTED", RequestStatus.DRAFT, submitter,
                 "Assigned to " + reviewer.getName(), now);
+        return requestRepository.save(request);
+    }
+
+    public ApprovalRequest approve(String id, RequestDecisionDto dto) {
+        return decide(id, dto, RequestStatus.APPROVED);
+    }
+
+    public ApprovalRequest reject(String id, RequestDecisionDto dto) {
+        if (dto.reason() == null || dto.reason().isBlank()) {
+            throw new BadRequestException("Please give a reason when rejecting a request");
+        }
+        return decide(id, dto, RequestStatus.REJECTED);
+    }
+
+    /**
+     * PENDING/ESCALATED -> APPROVED/REJECTED.
+     * The assigned reviewer decides; an ADMIN can step in on anything.
+     */
+    private ApprovalRequest decide(String id, RequestDecisionDto dto, RequestStatus outcome) {
+        ApprovalRequest request = findRequest(id);
+        User reviewer = userService.findActiveUser(dto.reviewerUserId());
+
+        if (reviewer.getRole() == Role.USER) {
+            throw new ForbiddenActionException("Only reviewers or admins can approve or reject requests");
+        }
+        boolean isAssigned = request.getAssignedReviewer() != null
+                && reviewer.getId().equals(request.getAssignedReviewer().userId());
+        if (reviewer.getRole() == Role.REVIEWER && !isAssigned) {
+            throw new ForbiddenActionException("This request is assigned to a different reviewer");
+        }
+        requireStatus(request, RequestStatus.PENDING, RequestStatus.ESCALATED);
+
+        Instant now = Instant.now();
+        RequestStatus from = request.getStatus();
+        String reason = dto.reason() == null ? null : dto.reason().trim();
+        request.setStatus(outcome);
+        request.setDecision(new Decision(outcome.name(), actor(reviewer), reason, now));
+        addHistory(request, outcome.name(), from, reviewer, reason, now);
         return requestRepository.save(request);
     }
 
