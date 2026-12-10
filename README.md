@@ -4,15 +4,15 @@ Two Spring Boot 3.5 (Java 21) REST APIs backed by MongoDB.
 
 | App | Folder | Port | Base path |
 |-----|--------|------|-----------|
-| User Management | `01-Spring-Boot-User-Management` | 8081 | `/api/users` |
-| Employee Management | `02-Spring-Boot-Employee-Management` | 8080 | `/api/employees` |
+| User Management | `User_management` | 8081 | `/api/users` |
+| Employee Management | `Employee_management` | 8080 | `/api/employees` |
 
 ## Run
 
 ```bash
 docker compose up -d          # starts MongoDB on localhost:27017
-cd 01-Spring-Boot-User-Management && ./mvnw spring-boot:run
-cd 02-Spring-Boot-Employee-Management && ./mvnw spring-boot:run
+cd User_management && ./mvnw spring-boot:run
+cd Employee_management && ./mvnw spring-boot:run
 ```
 
 Set `MONGODB_URI` to use a different MongoDB. Swagger UI is at `http://localhost:<port>/swagger-ui/index.html`.
@@ -63,7 +63,7 @@ Both APIs return errors as `{ timestamp, status, error, message, validationError
 ## Tests
 
 ```bash
-cd 01-Spring-Boot-User-Management && ./mvnw test
+cd User_management && ./mvnw test
 ```
 
 Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI runs both projects on every push.

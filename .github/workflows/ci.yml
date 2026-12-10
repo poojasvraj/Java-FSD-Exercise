@@ -11,8 +11,8 @@ jobs:
     strategy:
       matrix:
         project:
-          - 01-Spring-Boot-User-Management
-          - 02-Spring-Boot-Employee-Management
+          - User_management
+          - Employee_management
     services:
       mongo:
         image: mongo:7
