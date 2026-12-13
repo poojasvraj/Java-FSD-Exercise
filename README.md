@@ -1,12 +1,13 @@
 # Java FSD Exercise
 
-Three Spring Boot 3.5 (Java 21) REST APIs backed by MongoDB.
+Four Spring Boot REST APIs backed by MongoDB.
 
 | App | Folder | Port | Base path |
 |-----|--------|------|-----------|
 | User Management | `User_management` | 8081 | `/api/users` |
 | Employee Management | `Employee_management` | 8080 | `/api/employees` |
 | Approval Workflow | `Approval_workflow` | 8082 | `/api/users`, `/api/requests` |
+| JWT Authentication | `approval_workflow_jwt` | 8080 | `/api/auth`, `/api/users`, `/api/admin` |
 
 ## Run
 
@@ -99,6 +100,15 @@ curl -X POST localhost:8082/api/requests -H 'Content-Type: application/json' \
 Errors come back as `{ success:false, message, status, path, timestamp, fieldErrors }`: 400 bad input or inactive user,
 403 not allowed (wrong reviewer, not the creator), 404 unknown id, 409 wrong state or duplicate.
 
+## JWT Authentication (`approval_workflow_jwt`, `:8080`)
+
+Login returns an access token (15 min) and a refresh token (7 days); protected endpoints need
+`Authorization: Bearer <accessToken>`. A default ADMIN (`admin@example.com` / `Admin@12345`) is created on first start.
+Full walkthrough in [approval_workflow_jwt/README.md](approval_workflow_jwt/README.md).
+
+It uses port 8080 like the guide, the same as Employee_management. To run both at once, start one with
+`./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8083`.
+
 ## Errors (User and Employee apps)
 
 Both of these APIs return errors as `{ timestamp, status, error, message, validationErrors }`:
@@ -116,4 +126,4 @@ Both of these APIs return errors as `{ timestamp, status, error, message, valida
 cd User_management && ./mvnw test
 ```
 
-Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI runs all three projects on every push.
+Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI builds and tests all four projects on every push.
