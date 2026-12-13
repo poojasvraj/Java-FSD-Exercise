@@ -1,0 +1,355 @@
+================================================================================================
+  CHENNAI RIDE APP - one simulated day, 2026-12-14
+================================================================================================
+
+------------------------------------------------------------------------------------------------
+0. Captains start the day
+------------------------------------------------------------------------------------------------
+08:30 AM  Ravi (CAP-2001)      Bike Hero Splendor (Black, TN-09-AB-1234)                  online at T. Nagar
+08:30 AM  x CaptainNotEligibleException: Suresh cannot go online: KYC is still pending
+08:30 AM  Murugan (CAP-2003)   Auto Bajaj RE (Yellow, TN-02-AU-4321)                      online at Koyambedu
+08:30 AM  Senthil (CAP-2004)   Auto Piaggio Ape (Green, TN-07-BX-8765)                    online at Chennai Central
+08:30 AM  Ganesh (CAP-2005)    Cab Economy Maruti Dzire (White, TN-09-CE-1111), AC, 2 bags online at Chennai Central
+08:30 AM  Vijay (CAP-2006)     Cab Economy Hyundai Aura (Silver, TN-22-E-2222), AC, 2 bags online at T. Nagar
+08:30 AM  Anand (CAP-2007)     Cab Economy Honda Amaze (Blue, TN-12-AN-3333), AC, 2 bags  online at Guindy
+08:30 AM  Balaji (CAP-2008)    Cab Premium Toyota Innova Crysta (Grey, TN-01-P-9999), AC, 4 bags online at Anna Nagar
+08:30 AM  Prakash (CAP-2009)   Cab Premium Kia Carens (White, TN-14-PR-7777), AC, 4 bags  online at Adyar
+08:30 AM  Bank notice: okaxis UPI is down from 03:00 PM to 04:00 PM
+
+------------------------------------------------------------------------------------------------
+1. Fare estimates Egmore -> Tambaram at 9:10 AM, and the booking rules
+------------------------------------------------------------------------------------------------
+09:10 AM  Estimates for Egmore -> Tambaram:
+            Bike          24.0 km   52 min   surge 1.1x     ₹177.10 + GST   captain 17 min away
+            Auto          24.0 km   66 min   surge 1.1x     ₹390.50 + GST   captain 6 min away
+            Cab Economy   24.0 km   45 min   surge 1.1x     ₹498.85 + GST   captain 4 min away
+            Cab Premium   24.0 km   45 min   surge 1.1x     ₹715.00 + GST   captain 18 min away
+09:10 AM  Booking rules (Arun Kumar is at Egmore):
+09:10 AM  x OutOfServiceAreaException: Pickup Mamallapuram is outside Chennai Metro
+09:10 AM  x InvalidBookingException: A 0.2 km trip is outside the allowed 0.5 to 60.0 km
+09:10 AM  x InvalidBookingException: Auto rides carry at most 3 passenger(s), not 4
+09:10 AM  x InvalidBookingException: Pickup T. Nagar is 4.5 km from Arun Kumar at Egmore (max 1.0 km)
+09:10 AM  x InvalidBookingException: Unknown coupon FREERIDE
+
+------------------------------------------------------------------------------------------------
+2. Happy path: Cab Economy Egmore -> Tambaram, paid by wallet
+------------------------------------------------------------------------------------------------
+09:10 AM  Arun Kumar's wallet: ₹2,000.00
+09:10 AM  Arun Kumar books RIDE-5001: Cab Economy Egmore -> Tambaram, 24.0 km, estimate ₹498.85 + GST, surge 1.1x, Wallet
+            skip  Anand (CAP-2007): too far (8.6 km at Guindy)
+            offer Ganesh (CAP-2005), 1.9 km away -> ACCEPTED, arriving in 4 min
+09:10 AM  x ActiveRideExistsException: Arun Kumar already has an active ride RIDE-5001
+09:14 AM  Ganesh has arrived at Egmore
+09:16 AM  Arun Kumar reads out OTP 4236, trip started, drop expected at 10:01 AM
+10:01 AM  Reached Tambaram: 24.00 km in 45 min, total ₹523.79
+  RECEIPT RIDE-5001 - Cab Economy, 24.00 km, 45 min
+    Base fare                                        ₹50.00
+    Distance 24.00 km                               ₹336.00
+    Time 45 min                                      ₹67.50
+    Surge 1.1x                                       ₹45.35
+    Trip fare                                       ₹498.85
+    Subtotal                                        ₹498.85
+    GST 5%                                           ₹24.94
+    TOTAL                                           ₹523.79
+10:01 AM  Wallet payment SUCCESS: ₹523.79 paid from wallet, balance now ₹1,476.21 -> COMPLETED
+10:01 AM  Timeline of RIDE-5001:
+    09:10 AM  Searching for a captain  Cab Economy from Egmore to Tambaram, 2 passenger(s), surge 1.1x locked
+    09:10 AM  Captain on the way       Ganesh (CAP-2005) accepted, Cab Economy Maruti Dzire (White, TN-09-CE-1111), AC, 2 bags, arriving by 09:14 AM
+    09:14 AM  Captain at pickup        Ganesh is waiting at Egmore
+    09:16 AM  Trip in progress         OTP verified, trip started, drop expected at 10:01 AM
+    10:01 AM  Trip in progress         Reached Tambaram
+    10:01 AM  Trip in progress         Fare ₹523.79 (incl. GST)
+    10:01 AM  Completed                Paid ₹523.79 by Wallet
+10:01 AM  Messages Arun Kumar received (push for all, SMS for important, WhatsApp bonus):
+    09:10 AM [PUSH    ] RIDE_REQUESTED    Looking for a Cab Economy for RIDE-5001
+    09:10 AM [PUSH    ] CAPTAIN_ASSIGNED  Ganesh (TN-09-CE-1111) arrives by 09:14 AM. OTP 4236
+    09:10 AM [SMS     ] CAPTAIN_ASSIGNED  Ganesh (TN-09-CE-1111) arrives by 09:14 AM. OTP 4236
+    09:10 AM [WHATSAPP] CAPTAIN_ASSIGNED  Ganesh (TN-09-CE-1111) arrives by 09:14 AM. OTP 4236
+    09:14 AM [PUSH    ] CAPTAIN_ARRIVED   Ganesh is waiting at Egmore
+    09:16 AM [PUSH    ] RIDE_STARTED      On the way to Tambaram, arriving by 10:01 AM
+    10:01 AM [PUSH    ] PAYMENT_SUCCESS   ₹523.79 paid from wallet, balance now ₹1,476.21
+    10:01 AM [SMS     ] PAYMENT_SUCCESS   ₹523.79 paid from wallet, balance now ₹1,476.21
+    10:01 AM [PUSH    ] RIDE_COMPLETED    RIDE-5001 completed, ₹523.79 by Wallet
+    10:01 AM [SMS     ] RIDE_COMPLETED    RIDE-5001 completed, ₹523.79 by Wallet
+    10:01 AM [WHATSAPP] RIDE_COMPLETED    RIDE-5001 completed, ₹523.79 by Wallet
+
+------------------------------------------------------------------------------------------------
+3. Rejections: the nearest captain only takes short trips
+------------------------------------------------------------------------------------------------
+10:20 AM  Priya Raman books RIDE-5002: Cab Economy T. Nagar -> Tambaram, 19.5 km, estimate ₹455.95 + GST, surge 1.1x, UPI
+            skip  Ganesh (CAP-2005): too far (19.5 km at Tambaram)
+            offer Vijay (CAP-2006), 0.0 km away -> REJECTED: 19.5 km trip is over their 12.0 km limit
+            offer Anand (CAP-2007), 4.2 km away -> ACCEPTED, arriving in 14 min
+10:34 AM  Anand has arrived at T. Nagar
+10:34 AM  Priya Raman reads out OTP 9164, trip started, drop expected at 11:35 AM
+11:35 AM  Reached Tambaram: 19.50 km in 61 min, total ₹478.75
+11:35 AM  UPI payment SUCCESS: ₹478.75 paid by UPI from priya@oksbi, ref 670068654789 -> COMPLETED
+
+------------------------------------------------------------------------------------------------
+4. Late cancellation: the fee moves to the customer's next ride
+------------------------------------------------------------------------------------------------
+11:40 AM  Karthik Subramanian books RIDE-5003: Auto Koyambedu -> Anna Nagar, 2.4 km, estimate ₹56.40 + GST, surge 1.0x, Cash
+            skip  Senthil (CAP-2004): too far (8.8 km at Chennai Central)
+            offer Murugan (CAP-2003), 0.0 km away -> ACCEPTED, arriving in 1 min
+11:41 AM  Karthik Subramanian cancels RIDE-5003 1 min after assignment: fee ₹0.00
+11:41 AM  Karthik Subramanian books RIDE-5004: Auto Koyambedu -> Anna Nagar, 2.4 km, estimate ₹56.40 + GST, surge 1.0x, Cash
+            skip  Senthil (CAP-2004): too far (8.8 km at Chennai Central)
+            offer Murugan (CAP-2003), 0.0 km away -> ACCEPTED, arriving in 1 min
+11:45 AM  Karthik Subramanian cancels RIDE-5004 4 min after assignment: fee ₹30.00
+11:45 AM  Karthik Subramanian now owes [₹30.00 from RIDE-5004 (customer cancelled, owed to Murugan)], charged on his next paid ride
+
+------------------------------------------------------------------------------------------------
+5. No-show: the captain waits 5 minutes
+------------------------------------------------------------------------------------------------
+12:00 PM  Meena Sundaram books RIDE-5005: Bike Mylapore -> Marina Beach, 2.2 km, estimate ₹27.85 + GST, surge 1.0x, UPI
+            skip  Suresh (CAP-2002): KYC pending
+            offer Ravi (CAP-2001), 3.7 km away -> ACCEPTED, arriving in 7 min
+12:07 PM  Ravi has arrived at Mylapore
+12:10 PM  x InvalidRideStatusException: Ravi has waited 3 min; a no-show needs 5 min
+12:12 PM  Ravi reports a no-show after 5 min: fee ₹25.00
+12:12 PM  Meena Sundaram now owes [₹25.00 from RIDE-5005 (customer no-show, owed to Ravi)]
+
+------------------------------------------------------------------------------------------------
+6. Wrong OTPs
+------------------------------------------------------------------------------------------------
+12:30 PM  Lakshmi Narayanan books RIDE-5006: Cab Premium Velachery -> Chennai Airport, 5.3 km, estimate ₹201.80 + GST, surge 1.0x, UPI
+            skip  Balaji (CAP-2008): too far (11.5 km at Anna Nagar)
+            offer Prakash (CAP-2009), 4.7 km away -> ACCEPTED, arriving in 7 min
+12:37 PM  Prakash has arrived at Velachery
+12:37 PM  x Priya asks for the OTP: Only Lakshmi Narayanan may see the OTP of RIDE-5006
+12:37 PM  x InvalidOtpException: Wrong OTP for RIDE-5006, 2 attempt(s) left
+12:37 PM  x InvalidOtpException: Wrong OTP for RIDE-5006, 1 attempt(s) left
+12:37 PM  Third try with 6254: trip started
+12:45 PM  Reached Chennai Airport: 5.29 km in 8 min, total ₹211.89
+12:45 PM  UPI payment SUCCESS: ₹211.89 paid by UPI from lakshmi@okicici, ref 511421611364 -> COMPLETED
+01:00 PM  Priya Raman books RIDE-5007: Cab Economy Tambaram -> Chromepet, 5.8 km, estimate ₹144.98 + GST, surge 1.0x, Cash
+            skip  Vijay (CAP-2006): too far (19.5 km at T. Nagar)
+            offer Ganesh (CAP-2005), 0.0 km away -> ACCEPTED, arriving in 1 min
+01:01 PM  Ganesh has arrived at Tambaram
+01:01 PM  x InvalidOtpException: Wrong OTP for RIDE-5007, 2 attempt(s) left
+01:01 PM  x InvalidOtpException: Wrong OTP for RIDE-5007, 1 attempt(s) left
+01:01 PM  x InvalidOtpException: Wrong OTP for RIDE-5007 three times, so the ride is cancelled (no fee)
+01:01 PM  RIDE-5007 is CANCELLED (OTP_FAILED, fee ₹0.00); Ganesh is available again
+
+------------------------------------------------------------------------------------------------
+7. Change destination, and end early
+------------------------------------------------------------------------------------------------
+01:10 PM  Arun Kumar books RIDE-5008: Cab Economy Tambaram -> Chromepet, 5.8 km, estimate ₹144.98 + GST, surge 1.0x, Wallet
+            skip  Vijay (CAP-2006): too far (19.5 km at T. Nagar)
+            offer Ganesh (CAP-2005), 0.0 km away -> ACCEPTED, arriving in 1 min
+01:11 PM  Ganesh has arrived at Tambaram
+01:11 PM  Arun Kumar reads out OTP 6649, trip started, drop expected at 01:20 PM
+01:15 PM  Destination changed to Chennai Airport from 44% of the way from Tambaram to Chromepet, new drop time 01:28 PM
+01:15 PM  x InvalidRideStatusException: The destination of RIDE-5008 can be changed only once
+01:28 PM  Reached Chennai Airport: 10.98 km in 17 min, total ₹240.68
+  RECEIPT RIDE-5008 - Cab Economy, 10.98 km, 17 min
+    Base fare                                        ₹50.00
+    Distance 10.98 km                               ₹153.72
+    Time 17 min                                      ₹25.50
+    Trip fare                                       ₹229.22
+    Subtotal                                        ₹229.22
+    GST 5%                                           ₹11.46
+    TOTAL                                           ₹240.68
+01:28 PM  Wallet payment SUCCESS: ₹240.68 paid from wallet, balance now ₹1,235.53 -> COMPLETED
+01:40 PM  Priya Raman books RIDE-5009: Cab Economy Tambaram -> Guindy, 15.9 km, estimate ₹308.88 + GST, surge 1.0x, UPI
+            skip  Ganesh (CAP-2005): too far (10.9 km at Chennai Airport)
+            skip  Vijay (CAP-2006): too far (19.5 km at T. Nagar)
+            offer Anand (CAP-2007), 0.0 km away -> ACCEPTED, arriving in 1 min
+01:41 PM  Anand has arrived at Tambaram
+01:41 PM  Priya Raman reads out OTP 8850, trip started, drop expected at 02:05 PM
+01:50 PM  Priya ends RIDE-5009 early at 38% of the way from Tambaram to Guindy after 5.97 km instead of 15.9 km
+  RECEIPT RIDE-5009 - Cab Economy, 5.97 km, 9 min
+    Base fare                                        ₹50.00
+    Distance 5.97 km                                 ₹83.58
+    Time 9 min                                       ₹13.50
+    Trip fare                                       ₹147.08
+    Subtotal                                        ₹147.08
+    GST 5%                                            ₹7.35
+    TOTAL                                           ₹154.43
+01:50 PM  UPI payment SUCCESS: ₹154.43 paid by UPI from priya@oksbi, ref 722658786669 -> COMPLETED
+
+------------------------------------------------------------------------------------------------
+8. UPI fails during a bank outage, then cash
+------------------------------------------------------------------------------------------------
+03:10 PM  Meena Sundaram still owes [₹25.00 from RIDE-5005 (customer no-show, owed to Ravi)]
+03:10 PM  Meena Sundaram books RIDE-5010: Auto Mylapore -> T. Nagar, 3.7 km, estimate ₹73.37 + GST, surge 1.0x, UPI
+            skip  Murugan (CAP-2003): too far (8.7 km at Koyambedu)
+            offer Senthil (CAP-2004), 5.2 km away -> ACCEPTED, arriving in 11 min
+03:21 PM  Senthil has arrived at Mylapore
+03:21 PM  Meena Sundaram reads out OTP 9534, trip started, drop expected at 03:29 PM
+03:29 PM  Reached T. Nagar: 3.67 km in 8 min, total ₹103.29
+  RECEIPT RIDE-5010 - Auto, 3.67 km, 8 min
+    Base fare                                        ₹25.00
+    Distance 3.67 km                                 ₹40.37
+    Time 8 min                                        ₹8.00
+    Trip fare                                        ₹73.37
+    Previous fee: RIDE-5005 customer no-show         ₹25.00
+    Subtotal                                         ₹98.37
+    GST 5%                                            ₹4.92
+    TOTAL                                           ₹103.29
+03:29 PM  UPI payment FAILED: bank okaxis is down, ₹103.29 not debited -> PAYMENT_PENDING
+03:29 PM  x PaymentPendingException: Meena Sundaram must first pay for RIDE-5010 (₹103.29)
+03:29 PM  Meena Sundaram retries with cash
+03:29 PM  Cash payment SUCCESS: ₹103.29 collected in cash by Senthil -> COMPLETED
+03:29 PM  x InvalidRideStatusException: Cannot pay for RIDE-5010 while it is COMPLETED
+03:29 PM  Meena Sundaram's outstanding fees now: []
+
+------------------------------------------------------------------------------------------------
+9. Cash dues: a captain crosses ₹500.00 and is skipped
+------------------------------------------------------------------------------------------------
+04:00 PM  Murugan (CAP-2003) owes the platform ₹470.00
+04:00 PM  Karthik Subramanian books RIDE-5011: Auto Koyambedu -> Egmore, 7.2 km, estimate ₹118.87 + GST, surge 1.0x, Cash
+            offer Murugan (CAP-2003), 0.0 km away -> ACCEPTED, arriving in 1 min
+04:01 PM  Murugan has arrived at Koyambedu
+04:01 PM  Karthik Subramanian reads out OTP 1200, trip started, drop expected at 04:16 PM
+04:16 PM  Reached Egmore: 7.17 km in 15 min, total ₹156.31
+  RECEIPT RIDE-5011 - Auto, 7.17 km, 15 min
+    Base fare                                        ₹25.00
+    Distance 7.17 km                                 ₹78.87
+    Time 15 min                                      ₹15.00
+    Trip fare                                       ₹118.87
+    Previous fee: RIDE-5004 customer cancelled       ₹30.00
+    Subtotal                                        ₹148.87
+    GST 5%                                            ₹7.44
+    TOTAL                                           ₹156.31
+04:16 PM  Cash payment SUCCESS: ₹156.31 collected in cash by Murugan -> COMPLETED
+04:16 PM  Murugan kept the cash and now owes ₹507.21 -> blocked for cash rides
+04:30 PM  Karthik Subramanian books RIDE-5012: Auto Egmore -> Chennai Central, 1.9 km, estimate ₹49.57 + GST, surge 1.0x, Cash
+            skip  Murugan (CAP-2003): blocked for cash rides (owes ₹507.21)
+            offer Senthil (CAP-2004), 4.5 km away -> ACCEPTED, arriving in 10 min
+04:40 PM  Senthil has arrived at Egmore
+04:40 PM  Karthik Subramanian reads out OTP 3712, trip started, drop expected at 04:44 PM
+04:44 PM  Reached Chennai Central: 1.87 km in 4 min, total ₹52.05
+04:44 PM  Cash payment SUCCESS: ₹52.05 collected in cash by Senthil -> COMPLETED
+04:44 PM  Murugan settles ₹507.21; blocked for cash now: false
+
+------------------------------------------------------------------------------------------------
+10. Night ride at 11:30 PM with coupon FIRSTRIDE
+------------------------------------------------------------------------------------------------
+11:30 PM  Lakshmi Narayanan books RIDE-5013: Cab Premium Chennai Airport -> Velachery, 5.3 km, estimate ₹242.16 + GST, surge 1.0x, UPI, coupon FIRSTRIDE
+            skip  Balaji (CAP-2008): too far (11.0 km at Anna Nagar)
+            offer Prakash (CAP-2009), 0.0 km away -> ACCEPTED, arriving in 1 min
+11:31 PM  Prakash has arrived at Chennai Airport
+11:35 PM  Lakshmi Narayanan reads out OTP 8708, trip started, drop expected at 11:43 PM
+11:43 PM  Reached Velachery: 5.29 km in 8 min, total ₹202.82
+  RECEIPT RIDE-5013 - Cab Premium, 5.29 km, 8 min
+    Base fare                                        ₹80.00
+    Distance 5.29 km                                ₹105.80
+    Time 8 min                                       ₹16.00
+    Waiting 4 min (first 3 free)                      ₹1.00
+    Night charge 20%                                 ₹40.36
+    Trip fare                                       ₹243.16
+    Coupon FIRSTRIDE                               - ₹50.00
+    Subtotal                                        ₹193.16
+    GST 5%                                            ₹9.66
+    TOTAL                                           ₹202.82
+11:43 PM  UPI payment SUCCESS: ₹202.82 paid by UPI from lakshmi@okicici, ref 794940129977 -> COMPLETED
+11:43 PM  x InvalidBookingException: Lakshmi Narayanan has already used coupon FIRSTRIDE
+
+------------------------------------------------------------------------------------------------
+11. Ratings, leaderboard and flagged captains
+------------------------------------------------------------------------------------------------
+11:43 PM  RIDE-5001: Arun Kumar gives Ganesh 5 stars, Ganesh gives 5 stars back
+11:43 PM  RIDE-5002: Priya Raman gives Anand 4 stars, Anand gives 5 stars back
+11:43 PM  RIDE-5006: Lakshmi Narayanan gives Prakash 5 stars, Prakash gives 5 stars back
+11:43 PM  RIDE-5008: Arun Kumar gives Ganesh 4 stars, Ganesh gives 5 stars back
+11:43 PM  RIDE-5009: Priya Raman gives Anand 5 stars, Anand gives 5 stars back
+11:43 PM  RIDE-5010: Meena Sundaram gives Senthil 4 stars, Senthil gives 5 stars back
+11:43 PM  RIDE-5011: Karthik Subramanian gives Murugan 3 stars, Murugan gives 5 stars back
+11:43 PM  RIDE-5012: Karthik Subramanian gives Senthil 5 stars, Senthil gives 5 stars back
+11:43 PM  RIDE-5013: Lakshmi Narayanan gives Prakash 4 stars, Prakash gives 5 stars back
+11:43 PM  x InvalidRideStatusException: The captain of RIDE-5001 has already been rated
+11:43 PM  x InvalidRideStatusException: Cannot rate the captain of RIDE-5003 while it is CANCELLED
+11:43 PM  Leaderboard:
+             1. Ganesh (CAP-2005)    4.50 stars from   2 ratings, accepts 100% of offers
+             2. Anand (CAP-2007)     4.50 stars from   2 ratings, accepts 100% of offers
+             3. Prakash (CAP-2009)   4.50 stars from   2 ratings, accepts 100% of offers
+             4. Murugan (CAP-2003)   4.46 stars from  41 ratings, accepts 100% of offers
+             5. Senthil (CAP-2004)   3.70 stars from  10 ratings, accepts 100% of offers
+11:43 PM  Flagged captains (average below 4.0 after 5+ ratings):
+            Senthil (CAP-2004)  3.70 stars
+
+------------------------------------------------------------------------------------------------
+12. End-of-day report
+------------------------------------------------------------------------------------------------
+11:43 PM  13 rides booked: 9 completed, 4 cancelled, 205 notifications sent
+  Captain            Rides   Ride share  Fee share   Cash taken    Dues owed  Accepted
+  CAP-2001 Ravi          0        ₹0.00     ₹20.00        ₹0.00        ₹0.00      100%
+  CAP-2002 Suresh        0        ₹0.00      ₹0.00        ₹0.00        ₹0.00        0%
+  CAP-2003 Murugan       1       ₹95.10     ₹24.00      ₹156.31        ₹0.00      100%
+  CAP-2004 Senthil       2       ₹98.36      ₹0.00      ₹155.34       ₹56.98      100%
+  CAP-2005 Ganesh        2      ₹582.46      ₹0.00        ₹0.00        ₹0.00      100%
+  CAP-2006 Vijay         0        ₹0.00      ₹0.00        ₹0.00        ₹0.00        0%
+  CAP-2007 Anand         2      ₹482.42      ₹0.00        ₹0.00        ₹0.00      100%
+  CAP-2008 Balaji        0        ₹0.00      ₹0.00        ₹0.00        ₹0.00        0%
+  CAP-2009 Prakash       2      ₹315.97      ₹0.00        ₹0.00        ₹0.00      100%
+
+  Paid by customers  ₹2,124.01
+    = captains ₹1,618.31 + commission ₹404.56 + GST ₹101.14
+    = cash ₹311.65 + digital (UPI, wallet) ₹1,812.36
+  Books balanced: YES
+
+================================================================================================
+  SELF-CHECK
+================================================================================================
+PASS   1. Money.of("10.005") rounds HALF_UP to ₹10.01
+PASS   2. Money.of(10).minus(Money.of(20)) is refused -> IllegalArgumentException
+PASS   3. Two Money.of(20) objects are equal
+PASS   4. Money prints as ₹1,234.50
+PASS   5. Locations are equal by coordinates, not name
+PASS   6. Egmore -> Tambaram is about 24 km by haversine
+PASS   7. new Bike("KA-01-AB-1234", ...) is refused (not a TN plate) -> IllegalArgumentException
+PASS   8. Bike, 1 km, 3 min costs the minimum fare ₹25.00
+PASS   9. A cab in a congested zone at peak drives at 60% of 32 km/h (9.6 km = 30 min)
+PASS  10. CabPremium overrides the cab average speed (42 vs 40 km/h)
+PASS  11. Worked Example 1: subtotal ₹227.50, GST ₹11.38, total ₹238.88
+PASS  12. Worked Example 2: waiting ₹3, surge ₹26.60, night ₹31.92, trip fare ₹194.52
+PASS  13. Worked Example 2: subtotal ₹169.52, GST ₹8.48, total ₹178.00
+PASS  14. Worked Example 3: captain ₹115.62, commission ₹28.90, fee ₹20.00 + ₹5.00, GST ₹8.48
+PASS  15. Worked Example 3: the cash captain's dues grow by ₹62.38
+PASS  16. Surge: peak, hotspot, 4 open requests, 2 free captains = 1.8
+PASS  17. Surge at 3 PM with 0 free captains = 1.5
+PASS  18. Surge is capped at 2.0
+PASS  19. FIRSTRIDE gives nothing on a trip fare under ₹100
+PASS  20. Pickup in Mamallapuram -> OutOfServiceAreaException
+PASS  21. 4 passengers on an Auto -> InvalidBookingException
+PASS  22. Unknown coupon -> InvalidBookingException
+PASS  23. Booking assigns the nearest captain of the right type
+PASS  24. Booking while a ride is active -> ActiveRideExistsException
+PASS  25. start() while CAPTAIN_ASSIGNED -> InvalidRideStatusException
+PASS  26. Another customer asks for the OTP -> IllegalArgumentException
+PASS  27. A captain on a ride calls goOffline() -> CaptainBusyException
+PASS  28. Arriving before the ETA (no teleporting) -> InvalidRideStatusException
+PASS  29. A no-show after 3 minutes is refused -> InvalidRideStatusException
+PASS  30. Cancelling an IN_PROGRESS ride -> InvalidRideStatusException
+PASS  31. Reaching the drop before the expected time -> InvalidRideStatusException
+PASS  32. Changing the destination twice -> InvalidRideStatusException
+PASS  33. The bill follows the real route: pickup -> change point -> new drop
+PASS  34. Paying in cash completes the ride
+PASS  35. Paying a COMPLETED ride again -> InvalidRideStatusException
+PASS  36. getRideHistory().add(...) -> UnsupportedOperationException
+PASS  37. End of the day: EarningsService.isBalanced()
+PASS  38. Customer cancels within 2 minutes: fee ₹0
+PASS  39. Customer cancels after 4 minutes: ₹30 waits for the next ride
+PASS  40. Captain cancels after accepting: ride goes back to matching, that captain is excluded
+PASS  41. The late fee is billed on the next ride, owed to the captain who lost time, then cleared
+PASS  42. Third wrong OTP -> InvalidOtpException
+PASS  43. ... the ride is CANCELLED with OTP_FAILED, fee ₹0, captain free again
+PASS  44. Rating a cancelled ride -> InvalidRideStatusException
+PASS  45. Books still balance after fees
+PASS  46. Wallet ₹50, fare ₹238.88 -> InsufficientWalletBalanceException
+PASS  47. ... the balance is still ₹50.00 and the payment FAILED
+PASS  48. A payment object can be used only once -> IllegalStateException
+PASS  49. Top-up above ₹10,000 -> IllegalArgumentException
+PASS  50. Captain with ₹540 dues on a cash ride is not eligible
+PASS  51. A UPI ride may go to a captain who is blocked for cash
+PASS  52. UPI during a bank outage leaves the ride PAYMENT_PENDING
+PASS  53. Booking while a payment is pending -> PaymentPendingException
+PASS  54. Retrying with cash completes the ride and the books balance
+PASS  55. A captain with KYC pending cannot go online -> CaptainNotEligibleException
+PASS  56. SmsNotifier.handles(RIDE_STARTED) is false
+PASS  57. PushNotifier handles every event
+PASS  58. Leaderboard: higher average first, then more ratings
+PASS  59. Flagged captains: average below 4.0 after 5+ ratings
+
+59 passed, 0 failed, 59 checks

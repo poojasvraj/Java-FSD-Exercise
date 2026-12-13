@@ -1,6 +1,6 @@
 # Java FSD Exercise
 
-Four Spring Boot REST APIs backed by MongoDB.
+Four Spring Boot REST APIs backed by MongoDB, plus a core-Java OOPs project (`Chennai_ride_app`).
 
 | App | Folder | Port | Base path |
 |-----|--------|------|-----------|
@@ -17,6 +17,8 @@ cd User_management && ./mvnw spring-boot:run
 cd Employee_management && ./mvnw spring-boot:run
 cd Approval_workflow && ./mvnw spring-boot:run
 ```
+
+The Chennai Ride App needs no database or Maven: run `build.bat` (Windows) or `./build.sh` inside `Chennai_ride_app`.
 
 Set `MONGODB_URI` to use a different MongoDB. Swagger UI is at `http://localhost:<port>/swagger-ui/index.html`.
 
@@ -109,6 +111,14 @@ Full walkthrough in [approval_workflow_jwt/README.md](approval_workflow_jwt/READ
 It uses port 8080 like the guide, the same as Employee_management. To run both at once, start one with
 `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8083`.
 
+## Chennai Ride App (`Chennai_ride_app`)
+
+Plain Java 17 (no Spring, no database): the business engine of a bike, auto and cab ride-hailing app.
+`main()` simulates one day in Chennai (bookings, captain matching, OTPs, surge and night fares,
+cancellations, UPI / cash / wallet payments, ratings and a balanced earnings report), and `SelfCheck`
+runs 59 checks including the handout's three worked examples. Details in
+[Chennai_ride_app/README.md](Chennai_ride_app/README.md).
+
 ## Errors (User and Employee apps)
 
 Both of these APIs return errors as `{ timestamp, status, error, message, validationErrors }`:
@@ -126,4 +136,4 @@ Both of these APIs return errors as `{ timestamp, status, error, message, valida
 cd User_management && ./mvnw test
 ```
 
-Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI builds and tests all four projects on every push.
+Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI builds and tests all four Spring projects and compiles and self-checks the Chennai Ride App on every push.
