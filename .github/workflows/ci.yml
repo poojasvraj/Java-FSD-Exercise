@@ -43,3 +43,18 @@ jobs:
       - name: Compile with javac --release 17, run the day and the self-check
         working-directory: Chennai_ride_app
         run: sh build.sh
+
+  react-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: approval_workflow_react/frontend/package-lock.json
+      - name: Install and build
+        working-directory: approval_workflow_react/frontend
+        run: |
+          npm ci
+          npm run build

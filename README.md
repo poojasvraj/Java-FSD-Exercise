@@ -119,6 +119,18 @@ HttpOnly `accessToken` cookie, so every POST / PUT / PATCH / DELETE also needs t
 in the `X-XSRF-TOKEN` header. Import `sample-data/` with `mongoimport` first; every seeded user's password is
 `Password@123`. Details and curl examples in [approval_workflow_react/README.md](approval_workflow_react/README.md).
 
+The React frontend is in `approval_workflow_react/frontend` (Vite, function components, React Router, Axios). Start the
+backend first, then:
+
+```bash
+cd approval_workflow_react/frontend
+npm install
+npm run dev        # http://localhost:5173, /api is proxied to the backend on :8080
+```
+
+Every role has its own screens: USER (drafts, submit), REVIEWER (queue, approve, reject, escalate) and ADMIN
+(assign, close, archive, users). Another backend URL goes in `frontend/.env` as `API_TARGET`.
+
 ## Chennai Ride App (`Chennai_ride_app`)
 
 Plain Java 17 (no Spring, no database): the business engine of a bike, auto and cab ride-hailing app.
