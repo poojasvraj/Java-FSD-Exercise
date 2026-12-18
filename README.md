@@ -1,6 +1,6 @@
 # Java FSD Exercise
 
-Four Spring Boot REST APIs backed by MongoDB, plus a core-Java OOPs project (`Chennai_ride_app`).
+Five Spring Boot REST APIs backed by MongoDB, plus a core-Java OOPs project (`Chennai_ride_app`).
 
 | App | Folder | Port | Base path |
 |-----|--------|------|-----------|
@@ -8,6 +8,7 @@ Four Spring Boot REST APIs backed by MongoDB, plus a core-Java OOPs project (`Ch
 | Employee Management | `Employee_management` | 8080 | `/api/employees` |
 | Approval Workflow | `Approval_workflow` | 8082 | `/api/users`, `/api/requests` |
 | JWT Authentication | `approval_workflow_jwt` | 8080 | `/api/auth`, `/api/users`, `/api/admin` |
+| Approval Workflow (HttpOnly cookie + CSRF) | `approval_workflow_react` | 8080 | `/api/auth`, `/api/users`, `/api/requests` |
 
 ## Run
 
@@ -111,6 +112,13 @@ Full walkthrough in [approval_workflow_jwt/README.md](approval_workflow_jwt/READ
 It uses port 8080 like the guide, the same as Employee_management. To run both at once, start one with
 `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8083`.
 
+## Approval Workflow - HttpOnly cookie + CSRF (`approval_workflow_react`)
+
+Two MongoDB collections (`users`, `requests`) with the request history embedded. Login puts the JWT in an
+HttpOnly `accessToken` cookie, so every POST / PUT / PATCH / DELETE also needs the `XSRF-TOKEN` cookie value
+in the `X-XSRF-TOKEN` header. Import `sample-data/` with `mongoimport` first; every seeded user's password is
+`Password@123`. Details and curl examples in [approval_workflow_react/README.md](approval_workflow_react/README.md).
+
 ## Chennai Ride App (`Chennai_ride_app`)
 
 Plain Java 17 (no Spring, no database): the business engine of a bike, auto and cab ride-hailing app.
@@ -136,4 +144,4 @@ Both of these APIs return errors as `{ timestamp, status, error, message, valida
 cd User_management && ./mvnw test
 ```
 
-Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI builds and tests all four Spring projects and compiles and self-checks the Chennai Ride App on every push.
+Unit and MockMvc tests need no database; the `contextLoads` test expects MongoDB running. CI builds and tests all five Spring projects and compiles and self-checks the Chennai Ride App on every push.

@@ -15,6 +15,7 @@ jobs:
           - Employee_management
           - Approval_workflow
           - approval_workflow_jwt
+          - approval_workflow_react
     services:
       mongo:
         image: mongo:7
